@@ -58,9 +58,6 @@
 
 		<!-- @link https://github.com/solvebeam/wp-coding-standards#wordpressfilesfilenamenothyphenatedlowercase -->
 		<exclude name="WordPress.Files.FileName.NotHyphenatedLowercase" />
-
-		<!-- @link https://github.com/solvebeam/wp-coding-standards#universalarraysdisallowshortarraysyntax -->
-		<exclude name="Universal.Arrays.DisallowShortArraySyntax" />
 	</rule>
 
 	<!-- @link https://github.com/solvebeam/wp-coding-standards#wordpressvipminimum -->
@@ -68,6 +65,12 @@
 
 	<!-- @link https://github.com/solvebeam/wp-coding-standards#wordpress-vip-go -->
 	<rule ref="WordPress-VIP-Go" />
+
+	<!-- Include `WordPress-Core` again, because the VIP standards change settings of some of its rules. -->
+	<rule ref="WordPress-Core">
+		<!-- @link https://github.com/solvebeam/wp-coding-standards#universalarraysdisallowshortarraysyntax -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax" />
+	</rule>
 
 	<!-- @link https://github.com/solvebeam/wp-coding-standards#universalarraysdisallowshortarraysyntax -->
 	<rule ref="Generic.Arrays.DisallowLongArraySyntax" />
