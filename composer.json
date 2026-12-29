@@ -34,12 +34,12 @@
 			"dealerdirect/phpcodesniffer-composer-installer": true
 		},
 		"platform": {
-			"php": "8.4"
+			"php": "8.1"
 		},
 		"sort-packages": true
 	},
 	"require": {
-		"php": ">=8.4",
+		"php": ">=8.1",
 		"automattic/vipwpcs": "^3.1",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
 		"phpcompatibility/phpcompatibility-wp": "^2.1.8",
@@ -48,6 +48,6 @@
 		"wp-coding-standards/wpcs": "^3.4.1"
 	},
 	"scripts": {
-		"test": "vendor/bin/phpcs --standard=SolveBeamWP tests/test.php"
+		"test": "vendor/bin/phpcs --standard=SolveBeamWP --runtime-set testVersion 8.1- tests/test.php"
 	}
 }

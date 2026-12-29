@@ -23,6 +23,12 @@ Create a `phpcs.xml.dist` file in the root of your project:
 <ruleset name="My Plugin">
 	<file>.</file>
 
+	<!-- Minimum WordPress version of your project. -->
+	<config name="minimum_wp_version" value="7.0" />
+
+	<!-- Minimum PHP version of your project. -->
+	<config name="testVersion" value="8.4-" />
+
 	<rule ref="SolveBeamWP" />
 </ruleset>
 ```
@@ -35,7 +41,12 @@ vendor/bin/phpcs
 
 ## Versions
 
-We support the last 3 major releases of PHP and WordPress in our projects.
+This standard does not set the minimum PHP and WordPress versions, so always set `testVersion` and `minimum_wp_version` in your own `phpcs.xml.dist`. PHP_CodeSniffer processes the configuration of an included standard last, so a project would not be able to override versions set by this standard.
+
+- `testVersion` is required. Without it, PHPCompatibility stops with an error on every file on PHP `8.1` and higher: `trim(): Passing null to parameter #1 ($string) of type string is deprecated`.
+- `minimum_wp_version` falls back to the default of the WordPress Coding Standards.
+
+For new projects we support the last 3 major releases of PHP and WordPress.
 
 ### PHP
 
@@ -70,7 +81,7 @@ https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Usage
 
 https://github.com/PHPCompatibility/PHPCompatibilityWP
 
-Checks for compatibility with PHP `8.4` and higher:
+Set the PHP versions to check for in your project, for example PHP `8.4` and higher:
 
 ```xml
 <config name="testVersion" value="8.4-" />
@@ -86,7 +97,7 @@ https://github.com/sirbrillig/phpcs-variable-analysis
 
 https://github.com/WordPress/WordPress-Coding-Standards
 
-The minimum WordPress version to check is `7.0`:
+Set the minimum WordPress version to check for in your project, for example `7.0`:
 
 ```xml
 <config name="minimum_wp_version" value="7.0" />

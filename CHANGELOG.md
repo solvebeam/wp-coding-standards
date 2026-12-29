@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-29
+
+### Changed
+
+- Decreased the PHP version required to install this package to `8.1`.
+
+### Removed
+
+- Removed the `testVersion` and `minimum_wp_version` settings, because projects could not override them. Set both in the `phpcs.xml.dist` file of your project. `testVersion` is required, without it PHP_CodeSniffer reports an error on every file.
+
 ## [1.0.0] - 2026-12-29
 
 ### Added
@@ -26,5 +36,6 @@ Compared to the Pronamic WordPress Coding Standards:
 - Updated `squizlabs/php_codesniffer` from `^3.13` to `^3.13.5`.
 - Updated `wp-coding-standards/wpcs` from `^3.3` to `^3.4.1`, which includes a [security fix](https://github.com/WordPress/WordPress-Coding-Standards/security/advisories/GHSA-3pwp-g2mj-5p3v).
 
-[Unreleased]: https://github.com/solvebeam/wp-coding-standards/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/solvebeam/wp-coding-standards/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/solvebeam/wp-coding-standards/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/solvebeam/wp-coding-standards/releases/tag/v1.0.0

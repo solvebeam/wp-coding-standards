@@ -19,14 +19,6 @@
 	<!-- Show sniff codes and progress. -->
 	<arg value="sp" />
 
-	<!-- Minimum WordPress version to check. -->
-	<!-- @link https://github.com/WordPress/WordPress-Coding-Standards/wiki/Customizable-sniff-properties#minimum-wp-version-to-check-for-usage-of-deprecated-functions-classes-and-function-parameters -->
-	<config name="minimum_wp_version" value="7.0" />
-
-	<!-- PHP compatibility test version. -->
-	<!-- @link https://github.com/PHPCompatibility/PHPCompatibility#sniffing-your-code-for-compatibility-with-specific-php-versions -->
-	<config name="testVersion" value="8.4-" />
-
 	<!-- Exclude files relative to the root of the project. -->
 
 	<!-- Exclude the `bower` `bower_components` folder. -->
