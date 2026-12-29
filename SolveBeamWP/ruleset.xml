@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+
+<ruleset
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	name="SolveBeamWP"
+	xsi:noNamespaceSchemaLocation="https://schema.phpcodesniffer.com/phpcs.xsd"
+>
+	<description>SolveBeam WordPress Coding Standards</description>
+
+	<!-- Use colors in output. -->
+	<arg name="colors" />
+
+	<!-- A comma separated list of file extensions to check. -->
+	<arg name="extensions" value="php" />
+
+	<!-- Number of files to check in parallel. -->
+	<arg name="parallel" value="8" />
+
+	<!-- Show sniff codes and progress. -->
+	<arg value="sp" />
+
+	<!-- Minimum WordPress version to check. -->
+	<!-- @link https://github.com/WordPress/WordPress-Coding-Standards/wiki/Customizable-sniff-properties#minimum-wp-version-to-check-for-usage-of-deprecated-functions-classes-and-function-parameters -->
+	<config name="minimum_wp_version" value="7.0" />
+
+	<!-- PHP compatibility test version. -->
+	<!-- @link https://github.com/PHPCompatibility/PHPCompatibility#sniffing-your-code-for-compatibility-with-specific-php-versions -->
+	<config name="testVersion" value="8.4-" />
+
+	<!-- Exclude files relative to the root of the project. -->
+
+	<!-- Exclude the `bower` `bower_components` folder. -->
+	<!-- @link https://bower.io/ -->
+	<exclude-pattern type="relative">^bower_components/*</exclude-pattern>
+
+	<!-- Exclude the `npm` `node_modules` folder. -->
+	<!-- @link https://docs.npmjs.com/cli/configuring-npm/folders -->
+	<exclude-pattern type="relative">^node_modules/*</exclude-pattern>
+
+	<!-- Exclude the `composer` `vendor` folder. -->
+	<!-- @link https://getcomposer.org/doc/06-config.md#vendor-dir -->
+	<exclude-pattern type="relative">^vendor/*</exclude-pattern>
+
+	<!-- Exclude the "Composer bin plugin" `vendor-bin` folder. -->
+	<!-- @link https://github.com/bamarni/composer-bin-plugin -->
+	<exclude-pattern type="relative">^vendor-bin/*</exclude-pattern>
+
+	<!-- Exclude the WordPress `wordpress` folder. -->
+	<!-- @link https://roots.io/announcing-the-roots-wordpress-composer-package/ -->
+	<exclude-pattern type="relative">^wordpress/*</exclude-pattern>
+
+	<!-- Exclude the WordPress Packagist `wp-content` folder. -->
+	<!-- @link https://wpackagist.org/ -->
+	<exclude-pattern type="relative">^wp-content/*</exclude-pattern>
+
+	<!-- @link https://github.com/solvebeam/wp-coding-standards#phpcompatibilitywp -->
+	<rule ref="PHPCompatibilityWP" />
+
+	<!-- @link https://github.com/solvebeam/wp-coding-standards#variableanalysis -->
+	<rule ref="VariableAnalysis" />
+
+	<!-- @link https://github.com/solvebeam/wp-coding-standards#wordpress-1 -->
+	<rule ref="WordPress">
+		<!-- @link https://github.com/solvebeam/wp-coding-standards#wordpressfilesfilenameinvalidclassfilename -->
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName" />
+
+		<!-- @link https://github.com/solvebeam/wp-coding-standards#wordpressfilesfilenamenothyphenatedlowercase -->
+		<exclude name="WordPress.Files.FileName.NotHyphenatedLowercase" />
+
+		<!-- @link https://github.com/solvebeam/wp-coding-standards#universalarraysdisallowshortarraysyntax -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax" />
+	</rule>
+
+	<!-- @link https://github.com/solvebeam/wp-coding-standards#wordpressvipminimum -->
+	<rule ref="WordPressVIPMinimum" />
+
+	<!-- @link https://github.com/solvebeam/wp-coding-standards#wordpress-vip-go -->
+	<rule ref="WordPress-VIP-Go" />
+
+	<!-- @link https://github.com/solvebeam/wp-coding-standards#universalarraysdisallowshortarraysyntax -->
+	<rule ref="Generic.Arrays.DisallowLongArraySyntax" />
+</ruleset>

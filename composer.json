@@ -1,0 +1,53 @@
+{
+	"name": "solvebeam/wp-coding-standards",
+	"description": "SolveBeam WordPress Coding Standards for PHP_CodeSniffer.",
+	"type": "phpcodesniffer-standard",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"phpcs",
+		"standards",
+		"static analysis",
+		"wordpress",
+		"solvebeam"
+	],
+	"homepage": "https://github.com/solvebeam/wp-coding-standards",
+	"authors": [
+		{
+			"name": "SolveBeam",
+			"email": "info@solvebeam.com",
+			"homepage": "https://www.solvebeam.com/",
+			"role": "Developer"
+		},
+		{
+			"name": "Remco Tolsma",
+			"email": "info@remcotolsma.nl",
+			"homepage": "https://www.remcotolsma.nl/",
+			"role": "Developer"
+		}
+	],
+	"support": {
+		"issues": "https://github.com/solvebeam/wp-coding-standards/issues",
+		"source": "https://github.com/solvebeam/wp-coding-standards"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"platform": {
+			"php": "8.4"
+		},
+		"sort-packages": true
+	},
+	"require": {
+		"php": ">=8.4",
+		"automattic/vipwpcs": "^3.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
+		"phpcompatibility/phpcompatibility-wp": "^2.1.8",
+		"sirbrillig/phpcs-variable-analysis": "^2.13",
+		"squizlabs/php_codesniffer": "^3.13.5",
+		"wp-coding-standards/wpcs": "^3.4.1"
+	},
+	"scripts": {
+		"test": "vendor/bin/phpcs --standard=SolveBeamWP tests/test.php"
+	}
+}
